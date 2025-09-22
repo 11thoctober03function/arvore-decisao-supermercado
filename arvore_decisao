@@ -1,0 +1,109 @@
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Árvore de Decisão - Supermercado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 40px;
+      background: #f4f4f9;
+    }
+    h1 {
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #3498db;
+      color: white;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #resultado {
+      background: #e8f8e8;
+      color: #2c662d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Árvore de Decisão - Escolha de Produtos</h1>
+  <p>Exemplo prático com Arroz</p>
+
+  <!-- Pergunta 1 -->
+  <div id="pergunta1" class="card">
+    <p>1️⃣ Qual tipo de arroz você deseja?</p>
+    <button onclick="escolhaTipo('Branco')">Branco</button>
+    <button onclick="escolhaTipo('Integral')">Integral</button>
+    <button onclick="escolhaTipo('Parboilizado')">Parboilizado</button>
+  </div>
+
+  <!-- Pergunta 2 -->
+  <div id="pergunta2" class="card" style="display:none;">
+    <p>2️⃣ Escolha a marca:</p>
+    <button onclick="escolhaMarca('Camil')">Camil</button>
+    <button onclick="escolhaMarca('Tio João')">Tio João</button>
+    <button onclick="escolhaMarca('Urbano')">Urbano</button>
+  </div>
+
+  <!-- Pergunta 3 -->
+  <div id="pergunta3" class="card" style="display:none;">
+    <p>3️⃣ Qual a gramatura?</p>
+    <button onclick="escolhaGramatura('1kg')">1kg</button>
+    <button onclick="escolhaGramatura('5kg')">5kg</button>
+    <button onclick="escolhaGramatura('10kg')">10kg</button>
+  </div>
+
+  <!-- Resultado final -->
+  <div id="resultado" class="card" style="display:none;">
+    <h2>Produto escolhido:</h2>
+    <p id="produtoFinal"></p>
+    <button onclick="reiniciar()">🔄 Recomeçar</button>
+  </div>
+
+  <script>
+    let tipo, marca, gramatura;
+
+    function escolhaTipo(t){
+      tipo = t;
+      document.getElementById('pergunta1').style.display = 'none';
+      document.getElementById('pergunta2').style.display = 'block';
+    }
+
+    function escolhaMarca(m){
+      marca = m;
+      document.getElementById('pergunta2').style.display = 'none';
+      document.getElementById('pergunta3').style.display = 'block';
+    }
+
+    function escolhaGramatura(g){
+      gramatura = g;
+      document.getElementById('pergunta3').style.display = 'none';
+      document.getElementById('resultado').style.display = 'block';
+      document.getElementById('produtoFinal').innerText = 
+        `${tipo} - ${marca} - ${gramatura}`;
+    }
+
+    function reiniciar(){
+      tipo = marca = gramatura = null;
+      document.getElementById('resultado').style.display = 'none';
+      document.getElementById('pergunta1').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
